@@ -10,7 +10,19 @@ import { RouterOutlet } from '@angular/router';
 
     <router-outlet />
   `,
-  styles: [],
+  styles: [
+    `
+      h1 {
+        color: red;
+      }
+
+      
+      div {
+        font-size: 24px;
+        font-weight: bold;
+      }
+    `,
+  ],
 })
 export class App {
   protected readonly title = signal('shavkat');
