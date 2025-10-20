@@ -1,29 +1,31 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Header } from "./components/header/header";
+import { Home } from "./home/home";
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, Header, Home],
   template: `
-    <h1>Welcome to {{ title() }} !</h1>
-    <div>yo mama geh</div>
+    <app-header [title]="title()" />
 
-    <router-outlet />
+    <main>
+      <app-home></app-home>
+    </main>
+    
+
   `,
   styles: [
     `
-      h1 {
-        color: red;
-      }
-
-      
-      div {
-        font-size: 24px;
-        font-weight: bold;
-      }
+    main{
+      padding:16px;
+    }
     `,
   ],
 })
 export class App {
+  protected readonly username = 'shavkat';
+  protected readonly user = signal(this.username);
+  
   protected readonly title = signal('shavkat');
 }
