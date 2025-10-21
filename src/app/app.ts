@@ -5,12 +5,12 @@ import { Home } from "./home/home";
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Header, Home],
+  imports: [Header, Home],
   template: `
-    <app-header [title]="title()" />
+    <app-header [title]="this.title()" />
 
     <main>
-      <app-home></app-home>
+      <app-home [user]="this.user()"></app-home>
     </main>
     
 
@@ -24,8 +24,7 @@ import { Home } from "./home/home";
   ],
 })
 export class App {
-  protected readonly username = 'shavkat';
-  protected readonly user = signal(this.username);
-  
-  protected readonly title = signal('shavkat');
+  username = 'Shavkat';
+  user = signal(this.username);
+  title = signal('Shavkat App');
 }
